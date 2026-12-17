@@ -12,7 +12,7 @@ export def generate_sources []: nothing -> record {
     let tag = $data | to json | jq -r '.name | split(" ") | .[1]'
     let prev_sources: record = open ./sources.json
 
-    let x86_64_url = http get $data.assets_url | to json | jq -r '.[] | .browser_download_url | select(contains("x86_64_v3") and (contains("sha") | not))'
+    let x86_64_url = http get $data.assets_url | to json | jq -rr '.[] | .browser_download_url | select(contains("x86_64_v3") and (contains("sha") | not) and (contains("llvm") | not))'
 
 
 
